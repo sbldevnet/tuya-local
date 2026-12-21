@@ -1,0 +1,105 @@
+name: Ceiling fan with light
+products:
+  - id: eki3v1fukvuxubkm
+    manufacturer: Arteconfort
+    model: Maui
+entities:
+  - entity: fan
+    translation_only_key: fan_with_presets
+    dps:
+      - id: 1
+        type: boolean
+        name: switch
+      - id: 2
+        type: string
+        name: preset_mode
+        mapping:
+          - dps_val: normal
+            value: normal
+          - dps_val: nature
+            value: nature
+      - id: 3
+        type: string
+        name: speed
+        mapping:
+          - dps_val: "1"
+            value: 17
+          - dps_val: "2"
+            value: 33
+          - dps_val: "3"
+            value: 50
+          - dps_val: "4"
+            value: 67
+          - dps_val: "5"
+            value: 83
+          - dps_val: "6"
+            value: 100
+      - id: 101
+        type: string
+        name: direction
+  - entity: light
+    dps:
+      - id: 9
+        type: boolean
+        name: switch
+      - id: 10
+        type: integer
+        name: brightness
+        range:
+          min: 8
+          max: 255
+        mapping:
+          - dps_val: 25
+            value: 8
+          - dps_val: 125
+            value: 33
+          - dps_val: 275
+            value: 71
+          - dps_val: 425
+            value: 110
+          - dps_val: 575
+            value: 148
+          - dps_val: 725
+            value: 186
+          - dps_val: 900
+            value: 230
+          - dps_val: 1000
+            value: 255
+      - id: 11
+        type: integer
+        name: color_temp
+        mapping:
+          - dps_val: 220
+            value: 2700
+          - dps_val: 550
+            value: 4000
+          - dps_val: 700
+            value: 6500
+  - entity: select
+    translation_key: timer
+    category: config
+    dps:
+      - id: 6
+        type: string
+        name: option
+        mapping:
+          - dps_val: "0"
+            value: cancel
+          - dps_val: "1"
+            value: "30m"
+          - dps_val: "2"
+            value: "1h"
+          - dps_val: "3"
+            value: "1h30m"
+          - dps_val: "4"
+            value: "2h"
+          - dps_val: "5"
+            value: "2h30m"
+          - dps_val: "6"
+            value: "3h"
+          - dps_val: "7"
+            value: "3h30m"
+          - dps_val: "8"
+            value: "4h"
+          - dps_val: "9"
+            value: "4h30m"
